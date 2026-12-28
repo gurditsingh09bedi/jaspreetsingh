@@ -213,6 +213,14 @@ window.SITE = {
   },
   "certificates": [
     {
+      "code": "HRM-0003",
+      "name": "Kajal",
+      "course": "Foundations of Vedic Astrology",
+      "date": "2026-12-28",
+      "score": 70,
+      "photo": ""
+    },
+    {
       "code": "HRM-0002",
       "name": "zoye",
       "course": "Foundations of Vedic Astrology",
