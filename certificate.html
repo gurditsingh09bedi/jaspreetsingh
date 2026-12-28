@@ -86,7 +86,7 @@
   <script src="js/site.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
-  (function () {
+  (async function () {
     const { S, esc, fmtDate } = window.HM;
     const params = new URLSearchParams(location.search);
     let code = (params.get("code") || "").trim().toUpperCase();
@@ -103,6 +103,11 @@
       } else { c = null; code = "PREVIEW"; }
     }
     const mount = document.getElementById("mount");
+    if (!c && !params.get("preview") && code) {
+      mount.innerHTML = '<div class="notfound"><p>Loading certificate…</p></div>';
+      const fresh = await window.HM.freshSite();
+      if (fresh) { Object.assign(S, fresh); c = (S.certificates || []).find((x) => String(x.code).toUpperCase() === code); }
+    }
     if (!c) {
       document.querySelector(".toolbar").style.display = "none"; document.querySelector(".hint").style.display = "none";
       mount.innerHTML = `<div class="notfound"><h2>Certificate not found</h2><p>No certificate matches <b>${esc(code || "—")}</b>.</p><p><a href="verify.html">Go to the verify page</a></p></div>`;

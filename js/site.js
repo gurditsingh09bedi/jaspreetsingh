@@ -287,6 +287,9 @@
           <span class="pill ok">Valid certificate</span><h2 style="margin:14px 0 4px">${esc(cert.name)}</h2><p class="muted">successfully completed</p>
           <h3 class="gold">${esc(cert.course)}</h3><p class="muted small">Issued ${fmtDate(cert.date)}${cert.score != null ? " · Score " + esc(cert.score) + "%" : ""} · ID ${esc(cert.code)}</p>
           <a class="btn btn-gold" href="certificate.html?code=${encodeURIComponent(cert.code)}">View / download certificate</a></div>`;
+      } else if (code && !verifyChecked) {
+        result = `<div class="card center"><p class="muted">Checking the latest records…</p></div>`;
+        setTimeout(async () => { const f = await freshSite(); if (f) Object.assign(S, f); verifyChecked = true; render(); }, 0);
       } else if (code) {
         result = `<div class="card center"><span class="pill err">Not found</span><p class="muted" style="margin-top:12px">No certificate matches <b>${esc(code)}</b>. Check the code and try again.</p></div>`;
       }
@@ -295,6 +298,26 @@
           <input name="code" value="${esc(code)}" placeholder="e.g. HRM-0001" style="max-width:300px"><button class="btn btn-gold">Verify</button></form></div>${result}</div></section>`;
     },
   };
+
+  // Newest data.js, skipping caches — so a certificate shows up right after the admin publishes it.
+  let verifyChecked = false;
+  async function freshSite() {
+    const evalSite = (text) => { const w = {}; new Function("window", text)(w); return w.SITE || null; };
+    try {
+      const r = await fetch("data.js?t=" + Date.now(), { cache: "no-store" });
+      if (r.ok) { const s = evalSite(await r.text()); const code = (qs("code") || "").trim().toUpperCase();
+        if (s && (!code || (s.certificates || []).some((c) => String(c.code).toUpperCase() === code))) return s; }
+    } catch (_) {}
+    // GitHub Pages can take a few minutes to rebuild — read the file straight from the repo instead
+    try {
+      const m = location.hostname.match(/^([^.]+)\.github\.io$/i); if (!m) return null;
+      const seg = location.pathname.split("/").filter(Boolean)[0] || "";
+      const repo = seg && !seg.endsWith(".html") ? seg : location.hostname;
+      const r = await fetch(`https://api.github.com/repos/${m[1]}/${repo}/contents/data.js?t=${Date.now()}`, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" });
+      if (r.ok) return evalSite(await r.text());
+    } catch (_) {}
+    return null;
+  }
 
   function fmtDate(s) { const d = new Date(s); return isNaN(d) ? esc(s || "") : d.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" }); }
 
@@ -343,7 +366,7 @@
   }
 
   // expose for certificate.html
-  window.HM = { S, esc, fmtDate, header, footer };
+  window.HM = { S, esc, fmtDate, header, footer, freshSite };
 
   if (page !== "certificate") {
     document.body.insertAdjacentHTML("afterbegin", header());
