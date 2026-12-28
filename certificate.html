@@ -88,8 +88,20 @@
   <script>
   (function () {
     const { S, esc, fmtDate } = window.HM;
-    const code = (new URLSearchParams(location.search).get("code") || "").trim().toUpperCase();
-    const c = (S.certificates || []).find((x) => String(x.code).toUpperCase() === code);
+    const params = new URLSearchParams(location.search);
+    let code = (params.get("code") || "").trim().toUpperCase();
+    let c = (S.certificates || []).find((x) => String(x.code).toUpperCase() === code);
+    // Admin preview: certificate made in admin.html (works before the site finishes publishing).
+    // Only on a device where the admin is logged in.
+    if (params.get("preview")) {
+      let isAdmin = false, pv = null;
+      try { isAdmin = !!(localStorage.getItem("hm_admin_cfg") || sessionStorage.getItem("hm_admin_session")); pv = JSON.parse(localStorage.getItem("hm_preview") || "null"); } catch (_) {}
+      if (isAdmin && pv && pv.cert) {
+        c = pv.cert; code = String(c.code || "").toUpperCase();
+        Object.assign(S, pv.site || {});
+        document.querySelector(".hint").innerHTML = "Admin preview · “Download PDF” → <b>Save as PDF</b> · Landscape · <b>Background graphics</b> on";
+      } else { c = null; code = "PREVIEW"; }
+    }
     const mount = document.getElementById("mount");
     if (!c) {
       document.querySelector(".toolbar").style.display = "none"; document.querySelector(".hint").style.display = "none";

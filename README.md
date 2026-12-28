@@ -18,7 +18,24 @@ Jaspreet ki astrology website — **bilkul free**, GitHub Pages pe chalti hai. K
 
 > Pehli baar link 404 dikhaye toh 2 minute ruk ke refresh karo.
 
-## 2. Content kaise badlein (sab `data.js` mein)
+## 2. Admin panel (sabse aasaan) — `admin.html`
+
+Website pe jao: **`https://APNA-USERNAME.github.io/hermeticism/admin.html`** (footer mein bhi "Admin login" link hai)
+
+**Pehli baar: GitHub token banao (2 minute)**
+1. github.com → upar right photo → **Settings** → neeche **Developer settings**
+2. **Personal access tokens → Fine-grained tokens → Generate new token**
+3. Name: `hermeticism-admin` · Expiration: 1 year
+4. Repository access: **Only select repositories** → `hermeticism`
+5. Permissions → Repository permissions → **Contents: Read and write**
+6. **Generate token** → copy karo → admin page pe paste karo → Login (✓ "Is device pe yaad rakho")
+
+**Admin mein kya kar sakte ho:** contact/prices/about/photo · products add/edit/delete + photo upload · courses · roz ka horoscope · certificates (code apne aap, student photo upload, "Copy link")
+Badlav karke **💾 Save & publish** dabao → website 1–10 minute mein update.
+
+> Token password jaisa hai — kisi ko mat do. Kabhi leak ho jaye toh GitHub → Settings → Developer settings → token **Delete** kar do.
+
+## 3. Haath se badalna (optional) — `data.js`
 
 GitHub pe `data.js` kholo → ✏️ **Edit** → badlo → **Commit changes**. 1–2 minute mein site update.
 
@@ -37,7 +54,15 @@ GitHub pe `data.js` kholo → ✏️ **Edit** → badlo → **Commit changes**. 
 
 **Dhyan rahe:** text "double quotes" mein, har item ke baad comma `,`, price sirf number (₹ nahi).
 
-## 3. Student ko certificate dena
+## 4. Certificate banana (admin panel se — sabse aasaan)
+
+Admin → **Certificates** → **+ New certificate** → student ka naam, course, score, date, photo → **Done**
+- Code apne aap banta hai (HRM-0002, 0003…) aur certificate **apne aap publish** ho jata hai
+- **⬇ Certificate / PDF** → turant certificate khulta hai → **Download PDF** (Save as PDF, Landscape, Background graphics ON)
+- **Copy link** → student ko WhatsApp pe bhejo; QR scan karke koi bhi verify kar sakta hai
+- Sirf admin (GitHub token wala) hi certificate bana sakta hai — baaki log sirf dekh/verify kar sakte hain
+
+## 4b. Student ko certificate dena (haath se, bina admin)
 
 1. Student ki photo `images/students/` mein upload karo (e.g. `asha.jpg`)
 2. `data.js` → `certificates` mein ek line add karo:
@@ -49,11 +74,11 @@ GitHub pe `data.js` kholo → ✏️ **Edit** → badlo → **Commit changes**. 
    - QR code scan karne pe verify page khulta hai — koi bhi check kar sakta hai ki certificate asli hai
 4. `HRM-0001` (Demo Student) sample hai — launch se pehle delete kar dena.
 
-## 4. Kaise kaam karta hai
+## 5. Kaise kaam karta hai
 
 - Cart, booking aur course enrol → sab **WhatsApp message** ban ke Jaspreet ko jaata hai (number `data.js` ka `whatsapp`). Payment UPI/bank se Jaspreet confirm karti hai.
 - Login, live website chat, video call aur online card payment is free version mein **nahi** hain (uske liye server chahiye — full Python version alag hai).
 - Apna domain (jaise `hermeticism.com`): Settings → Pages → **Custom domain**.
 
-## 5. Computer pe test karna (optional)
+## 6. Computer pe test karna (optional)
 Folder mein `index.html` double-click karo — site browser mein khul jayegi.

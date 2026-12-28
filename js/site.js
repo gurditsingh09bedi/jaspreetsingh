@@ -68,7 +68,7 @@
       <div><a class="brand" href="index.html"><span class="brand-mark">✦</span>${esc(S.name)}</a>
         <p class="small" style="margin-top:12px">Astrology consultations, remedies and certified courses with ${esc(S.astrologer)}. Guidance is for spiritual and personal insight and is not a substitute for medical, legal or financial advice.</p></div>
       <div><h4>Explore</h4><a href="consult.html">Consultations</a><a href="shop.html">Shop</a><a href="academy.html">Academy</a><a href="horoscope.html">Daily horoscope</a></div>
-      <div><h4>Certificates</h4><a href="verify.html">Verify a certificate</a><a href="academy.html">Join a course</a></div>
+      <div><h4>Certificates</h4><a href="verify.html">Verify a certificate</a><a href="academy.html">Join a course</a><a href="admin.html">Admin login</a></div>
       <div><h4>Contact</h4>
         ${S.phone1 ? `<a href="${tel(S.phone1)}">${esc(S.phone1)}</a>` : ""}
         ${S.phone2 ? `<a href="${tel(S.phone2)}">${esc(S.phone2)}</a>` : ""}
