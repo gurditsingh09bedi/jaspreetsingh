@@ -43,11 +43,11 @@
     .for { font-size: 4.2mm; font-weight: 300; color: var(--muted); margin-top: 6mm; }
     .course { font: 400 7.8mm/1.25 "Lora", serif; color: var(--ink); margin: 2.5mm auto 0; max-width: 200mm; }
     .meta { font-size: 3.35mm; color: var(--muted); margin-top: 3mm; }
-    .photo-col { position: absolute; left: 49mm; top: 82mm; width: 50mm; text-align: center; display: none; }
+    .photo-col { position: absolute; left: 50mm; top: 77mm; width: 46mm; text-align: center; display: none; }
     .with-photo .photo-col { display: block; }
-    .photo-ring { width: 50mm; height: 50mm; border-radius: 50%; padding: 1.4mm; background: var(--navy); box-shadow: 0 0 0 .9mm var(--gold), 0 0 0 4.4mm var(--paper), 0 0 0 4.6mm var(--gold); }
-    .photo-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-    .photo-col .lbl { margin-top: 8mm; font-size: 2.8mm; letter-spacing: 1mm; color: var(--muted); font-weight: 500; }
+    .photo-ring { width: 46mm; height: 57mm; border-radius: 3mm; padding: 1.2mm; background: var(--navy); box-shadow: 0 0 0 .8mm var(--gold), 0 0 0 3.2mm var(--paper), 0 0 0 3.4mm var(--gold); }
+    .photo-ring img { width: 100%; height: 100%; border-radius: 2mm; object-fit: cover; object-position: 50% 22%; display: block; background: #fff; }
+    .photo-col .lbl { margin-top: 6.5mm; font-size: 2.8mm; letter-spacing: 1mm; color: var(--muted); font-weight: 500; }
     .sign { position: absolute; left: 38mm; bottom: 34mm; width: 64mm; text-align: center; }
     .sign .s { font: italic 400 8.5mm/1 "Lora", serif; color: var(--navy); }
     .sign .l, .date .l { height: .25mm; background: var(--ink); margin: 2mm 0 2.5mm; }
@@ -152,7 +152,7 @@
       <div class="date"><div class="d">${fmtDate(c.date)}</div><div class="l"></div><b>DATE OF ISSUE</b></div>
       <div class="qr"><div id="qrcode"></div><div style="margin-top:1.2mm">Scan to verify</div></div>
       <div class="contact">${phones ? `<span class="g">☎</span>&nbsp; ${phones}` : ""}${S.email ? `&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">✉</span>&nbsp; ${esc(S.email)}` : ""}</div>
-      <div class="idline">Certificate ID&nbsp; ${esc(c.code)}&nbsp;&nbsp;·&nbsp;&nbsp;Verify at ${esc(verifyUrl)}</div>
+      <div class="idline">Certificate ID&nbsp; ${esc(c.code)}</div>
     </div>`;
 
     // shrink long names to fit
