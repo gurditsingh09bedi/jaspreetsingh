@@ -218,7 +218,7 @@ window.SITE = {
       "course": "Foundations of Vedic Astrology",
       "date": "2026-12-28",
       "score": 70,
-      "photo": ""
+      "photo": "images/students/1798472283265-1000836418.jpg"
     },
     {
       "code": "HRM-0002",
