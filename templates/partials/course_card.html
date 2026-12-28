@@ -1,0 +1,15 @@
+<a class="card tile" href="/courses/{{ c.slug }}">
+  <div class="tile-img">
+    {% if c.image %}<img src="{{ c.image }}" alt="{{ c.title }}" loading="lazy">{% else %}<div class="ph">🪐</div>{% endif %}
+    <span class="pill tag-corner">{{ c.level }}</span>
+  </div>
+  <div class="tile-body">
+    <h3>{{ c.title }}</h3>
+    <p class="muted small" style="margin:0;flex:1">{{ c.subtitle }}</p>
+    <div class="spread" style="margin-top:8px">
+      <span class="price">{{ c.price_pence | money }}</span>
+      <span class="muted small">{% if c.lesson_count is defined %}{{ c.lesson_count }} lessons · {% endif %}{{ c.duration }}</span>
+    </div>
+    <span class="small gold">🎓 Certificate included</span>
+  </div>
+</a>

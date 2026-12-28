@@ -1,0 +1,19 @@
+{% extends "admin/_layout.html" %}
+{% block admin %}
+<a href="/admin/courses/{{ c.id }}" class="small">← {{ c.title }}</a>
+<h1 style="margin-top:10px">{{ 'Edit lesson' if l else 'New lesson' }}</h1>
+<form method="post" class="card" style="max-width:900px">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div class="field"><label>Lesson title</label><input name="title" required value="{{ l.title if l }}"></div>
+  <div class="field"><label>Video URL (YouTube, Vimeo or .mp4 link)</label><input name="video_url" value="{{ l.video_url if l }}" placeholder="https://www.youtube.com/watch?v=…"></div>
+  <div class="field"><label>Lesson notes (plain text, or HTML for headings/lists)</label><textarea name="content" rows="14">{{ l.content if l }}</textarea></div>
+  <div class="grid-2">
+    <div class="field"><label>Duration (minutes)</label><input name="duration_min" type="number" min="1" value="{{ l.duration_min if l else 10 }}"></div>
+    <div class="field"><label>Position</label><input name="position" type="number" min="1" value="{{ l.position if l }}" placeholder="auto"></div>
+  </div>
+  <div class="spread">
+    <button class="btn btn-gold">Save lesson</button>
+    {% if l %}<button class="btn btn-danger" name="delete" value="1" formnovalidate onclick="return confirm('Delete this lesson?')">Delete</button>{% endif %}
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "admin/_layout.html" %}
+{% block admin %}
+<a href="/admin/orders" class="small">← Orders</a>
+<div class="grid-2" style="align-items:start;margin-top:12px">
+  <div class="card">
+    <div class="spread"><h2 style="margin:0">Order #{{ o.id }}</h2><span class="pill">{{ o.status }}</span></div>
+    <p class="muted small">{{ o.name }} · {{ o.email }} · {{ o.created_at | dt }}{% if o.paid_at %} · paid {{ o.paid_at | dt }}{% endif %}</p>
+    {% for it in items %}<div class="summary-line"><span>{{ it.name }} × {{ it.qty }}</span><span>{{ (it.unit_pence * it.qty) | money }}</span></div>{% endfor %}
+    <div class="summary-line total"><span>Total</span><span>{{ o.total_pence | money }}</span></div>
+    {% if o.stripe_session_id %}<p class="small muted">Stripe session: {{ o.stripe_session_id }}</p>{% endif %}
+  </div>
+  <div class="stack">
+    {% if o.needs_shipping %}
+    <div class="card"><h3>Ship to</h3><p>{{ o.shipping_name }}<br>{{ o.shipping_address | nl2br }}</p>{% if o.phone %}<p class="muted">☎ {{ o.phone }}</p>{% endif %}{% if o.notes %}<p class="muted">Note: {{ o.notes }}</p>{% endif %}</div>
+    {% endif %}
+    <form method="post" class="card">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <h3>Update status</h3>
+      <div class="row"><select name="status" style="width:auto">{% for s in statuses %}<option {{ 'selected' if s == o.status }}>{{ s }}</option>{% endfor %}</select><button class="btn btn-gold btn-sm">Update</button></div>
+      <p class="small muted" style="margin-top:10px">Marking a pending order “paid” also unlocks any courses in it (e.g. for bank transfer).</p>
+    </form>
+  </div>
+</div>
+{% endblock %}

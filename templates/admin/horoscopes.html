@@ -1,0 +1,23 @@
+{% extends "admin/_layout.html" %}
+{% block admin %}
+<div class="spread"><h1 style="margin:0">Daily horoscopes</h1></div>
+<p class="muted">Write today's reading for each sign and press publish. Visitors see it instantly.</p>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">
+    {% for key, s in SIGNS.items() %}
+      {% set h = rows.get(key) %}
+      <div class="card">
+        <div class="spread"><h3 style="margin:0">{{ s.symbol }} {{ s.name }}</h3>{% if h and h.updated_at %}<span class="small muted">{{ h.updated_at | dt('%d %b') }}</span>{% endif %}</div>
+        <div class="field" style="margin-top:10px"><textarea name="{{ key }}_text" rows="4" placeholder="Today's reading…">{{ h.text if h }}</textarea></div>
+        <div class="grid-3">
+          <input name="{{ key }}_mood" placeholder="Mood" value="{{ h.mood if h }}">
+          <input name="{{ key }}_num" placeholder="Lucky no." value="{{ h.lucky_number if h }}">
+          <input name="{{ key }}_color" placeholder="Colour" value="{{ h.lucky_color if h }}">
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <div style="position:sticky;bottom:16px;margin-top:20px;text-align:right"><button class="btn btn-gold">Publish horoscopes</button></div>
+</form>
+{% endblock %}

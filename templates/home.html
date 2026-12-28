@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">✦ Vedic astrology · Remedies · Academy</span>
+      <h1>{{ settings.hero_title.rsplit(' ', 2)[0] }} <span>{{ ' '.join(settings.hero_title.rsplit(' ', 2)[1:]) }}</span></h1>
+      <p class="lead">{{ settings.hero_subtitle }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/chat">Chat with Jaspreet</a>
+        {% if settings.whatsapp %}<a class="btn btn-ghost" href="https://wa.me/{{ settings.whatsapp }}?text={{ 'Namaste Jaspreet ji, I would like a consultation.' | urlencode }}" target="_blank" rel="noopener">WhatsApp {{ settings.contact_phone }}</a>{% endif %}
+        <a class="btn btn-ghost" href="/courses">Learn astrology</a>
+      </div>
+      {% if settings.chat_price %}<p class="small muted" style="margin-top:-12px">Text chat & WhatsApp consultation: <b class="gold">{{ CURRENCY_SYMBOL }}{{ settings.chat_price }} per minute</b></p>{% endif %}
+      <div class="hero-stats">
+        <div><b>{{ settings.years_experience }}</b><span>Years practice</span></div>
+        <div><b>{{ stats.courses }}</b><span>Courses</span></div>
+        <div><b>{{ stats.certificates }}</b><span>Certified students</span></div>
+      </div>
+    </div>
+    <div class="orb" aria-hidden="true">
+      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      <div class="ring zodiac-ring" style="border:0">
+        {% for key, s in SIGNS.items() %}
+          <span style="transform: translate(-50%,-50%) rotate({{ loop.index0 * 30 }}deg) translateY(-44cqw) rotate(-{{ loop.index0 * 30 }}deg)">{{ s.symbol }}</span>
+        {% endfor %}
+      </div>
+      <div class="portrait">
+        {% if settings.photo %}<img src="{{ settings.photo }}" alt="Jaspreet">{% else %}<span class="initial">J</span>{% endif %}
+      </div>
+      <div class="online-chip"><span class="dot {{ 'on' if admin_online }}"></span>{{ 'Jaspreet is online' if admin_online else 'Leave a message — replies daily' }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="center" style="margin-bottom:36px">
+      <span class="eyebrow">How {{ SITE_NAME }} helps</span>
+      <h2>Everything in one sacred space</h2>
+      <p class="muted narrow">Talk privately with Jaspreet, get authentic remedies, follow your daily horoscope and learn astrology with a certificate.</p>
+    </div>
+    <div class="cards">
+      <a class="card feature tile" style="padding:24px" href="/chat"><div class="ico">💬</div><h3>One-to-one chat</h3><p class="muted small">Private live messaging with Jaspreet about career, love, family or timing.</p></a>
+      <a class="card feature tile" style="padding:24px" href="/consult"><div class="ico">📞</div><h3>Voice & video calls</h3><p class="muted small">Talk face to face from your browser — no app needed. Book a slot in advance.</p></a>
+      <a class="card feature tile" style="padding:24px" href="/shop"><div class="ico">💎</div><h3>Remedies & reports</h3><p class="muted small">Gemstones, yantras, rudraksha and personalised written reports.</p></a>
+      <a class="card feature tile" style="padding:24px" href="/courses"><div class="ico">🎓</div><h3>Certified courses</h3><p class="muted small">Learn from Jaspreet step by step, pass the assessment and earn a verifiable certificate.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about">
+    <div class="about-photo">{% if settings.photo %}<img src="{{ settings.photo }}" alt="Jaspreet">{% else %}J{% endif %}</div>
+    <div>
+      <span class="eyebrow">About</span>
+      <h2>{{ settings.about_title }}</h2>
+      <p class="muted" style="font-size:1.05rem">{{ settings.about_text | nl2br }}</p>
+      <div class="row" style="margin:18px 0 26px">
+        {% for s in services %}<span class="pill">{{ s }}</span>{% endfor %}
+      </div>
+      <div class="row">
+        <a class="btn btn-gold" href="/consult">Book a consultation</a>
+        <a class="btn btn-ghost" href="/horoscope">Today's horoscope</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if products %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Shop</span><h2 style="margin:0">Remedies & readings</h2></div>
+      <a class="btn btn-ghost btn-sm" href="/shop">View all →</a>
+    </div>
+    <div class="cards">{% for p in products %}{% include "partials/product_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if courses %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">{{ SITE_NAME }} Academy</span><h2 style="margin:0">Learn astrology with Jaspreet</h2></div>
+      <a class="btn btn-ghost btn-sm" href="/courses">All courses →</a>
+    </div>
+    <div class="cards">{% for c in courses %}{% include "partials/course_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="center" style="margin-bottom:28px"><span class="eyebrow">Daily horoscope</span><h2>Choose your sign</h2></div>
+    <div class="zodiac-grid">
+      {% for key, s in SIGNS.items() %}
+        <a class="card zodiac" href="/horoscope/{{ key }}"><div class="sym">{{ s.symbol }}</div><b>{{ s.name }}</b><span class="muted small">{{ s.dates }}</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cta-band">
+    <span class="eyebrow">Ready when you are</span>
+    <h2>Ask Jaspreet your question today</h2>
+    <p class="muted narrow">Create a free account, share your birth details once, and chat or call whenever you need clarity.</p>
+    <div class="row" style="justify-content:center;margin-top:20px">
+      <a class="btn btn-gold" href="{{ '/chat' if user else '/register?next=/chat' }}">Start a conversation</a>
+      <a class="btn btn-ghost" href="/verify">Verify a certificate</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

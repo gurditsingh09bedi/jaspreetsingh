@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} — {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ p.short }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <a href="/shop" class="small">← Back to shop</a>
+    <div class="product-layout" style="margin-top:18px">
+      <div class="product-img">{% if p.image %}<img src="{{ p.image }}" alt="{{ p.name }}">{% else %}{{ '📜' if p.is_digital else '💎' }}{% endif %}</div>
+      <div>
+        <span class="pill">{{ p.category }}</span>
+        <h1 style="margin-top:12px">{{ p.name }}</h1>
+        <p class="price" style="font-size:1.6rem">{{ p.price_pence | money }}</p>
+        <p class="muted">{{ p.short }}</p>
+        {% if p.is_digital or p.stock > 0 %}
+        <form method="post" action="/cart/add" class="row" style="margin:24px 0">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="product_id" value="{{ p.id }}">
+          <input class="qty" type="number" name="qty" value="1" min="1" max="{{ 99 if p.is_digital else p.stock }}">
+          <button class="btn btn-gold">Add to cart</button>
+        </form>
+        {% if not p.is_digital and p.stock < 10 %}<p class="small gold">Only {{ p.stock }} left</p>{% endif %}
+        {% else %}
+          <p><span class="pill err">Sold out</span></p>
+        {% endif %}
+        <div class="card" style="margin-top:20px">
+          <h3>Details</h3>
+          <div class="muted">{{ p.description | nl2br }}</div>
+          <p class="small muted" style="margin-top:14px">{{ 'Delivered digitally / arranged with Jaspreet after purchase.' if p.is_digital else 'Shipped to your address after payment.' }}</p>
+        </div>
+      </div>
+    </div>
+    {% if related %}
+      <h2 style="margin-top:60px">You may also like</h2>
+      <div class="cards">{% for p in related %}{% include "partials/product_card.html" %}{% endfor %}</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

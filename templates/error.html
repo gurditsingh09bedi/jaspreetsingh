@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="narrow center">
+    <div style="font-family:var(--display);font-size:6rem;color:var(--gold);line-height:1">{{ code }}</div>
+    <h1>{{ title }}</h1>
+    {% if detail and detail not in ['Not Found', 'Forbidden', 'Unauthorized'] %}<p class="muted">{{ detail }}</p>{% endif %}
+    <a class="btn btn-gold" href="/">Back home</a>
+  </div>
+</section>
+{% endblock %}

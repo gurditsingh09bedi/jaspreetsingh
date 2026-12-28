@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ s.name }} horoscope — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="narrow">
+    <a href="/horoscope" class="small">← All signs</a>
+    <div class="card card-glow center" style="margin-top:16px;padding:40px">
+      <div style="font-size:4rem;color:var(--gold-2);line-height:1">{{ s.symbol }}</div>
+      <h1 style="margin:10px 0 4px">{{ s.name }}</h1>
+      <p class="muted">{{ s.dates }} · {{ s.element }} sign</p>
+      {% if h and h.text %}
+        <p style="font-size:1.1rem;text-align:left;margin-top:24px">{{ h.text | nl2br }}</p>
+        <div class="row" style="justify-content:center;margin-top:20px">
+          {% if h.mood %}<span class="pill">Mood: {{ h.mood }}</span>{% endif %}
+          {% if h.lucky_number %}<span class="pill">Lucky number: {{ h.lucky_number }}</span>{% endif %}
+          {% if h.lucky_color %}<span class="pill">Lucky colour: {{ h.lucky_color }}</span>{% endif %}
+        </div>
+        <p class="muted small" style="margin-top:18px">Updated {{ h.updated_at | dt('%d %B %Y') }}</p>
+      {% else %}
+        <p class="muted" style="margin-top:20px">Jaspreet hasn't published today's reading for {{ s.name }} yet — check back soon.</p>
+      {% endif %}
+    </div>
+    <div class="card center" style="margin-top:20px">
+      <h3>Want a reading made just for you?</h3>
+      <p class="muted small">Sun-sign horoscopes are general. Your full birth chart tells the real story.</p>
+      <a class="btn btn-gold" href="{{ '/chat' if user else '/register?next=/chat' }}">Ask Jaspreet</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

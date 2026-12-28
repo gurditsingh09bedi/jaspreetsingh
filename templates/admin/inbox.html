@@ -1,0 +1,22 @@
+{% extends "admin/_layout.html" %}
+{% block admin %}
+<h1>Inbox</h1>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Client</th><th>Last message</th><th>When</th><th></th></tr></thead>
+    <tbody>
+    {% for c in inbox %}
+      <tr>
+        <td><span class="dot {{ 'on' if c.online }}"></span> <b>{{ c.name }}</b><div class="small muted">{{ c.email }}</div></td>
+        <td class="muted" style="max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.last_body or '—' }}</td>
+        <td class="small muted">{{ c.last_message_at | dt }}</td>
+        <td><a class="btn {{ 'btn-gold' if c.admin_unread else 'btn-ghost' }} btn-sm" href="/admin/chat/{{ c.id }}">{{ 'Reply (' ~ c.admin_unread ~ ')' if c.admin_unread else 'Open' }}</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="empty">No conversations yet. When clients message you they'll appear here instantly.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}<script>JASSURA.on("message", (m) => { if (m.sender_id !== JASSURA.me.id) setTimeout(() => location.reload(), 400); });</script>{% endblock %}

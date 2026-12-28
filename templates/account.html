@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}My account — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="spread" style="margin-bottom:24px">
+      <div>
+        <span class="eyebrow">My account</span>
+        <h1 style="margin:0">Namaste, {{ user.name.split()[0] }} {% if sign %}<span class="gold" title="{{ sign.name }}">{{ sign.symbol }}</span>{% endif %}</h1>
+        {% if sign %}<a class="small" href="/horoscope/{{ sign.sign }}">Read today's {{ sign.name }} horoscope →</a>{% endif %}
+      </div>
+      <div class="row">
+        <a class="btn btn-gold" href="/chat">💬 Messages</a>
+        <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-ghost">Log out</button></form>
+      </div>
+    </div>
+
+    <div class="grid-2" style="align-items:start">
+      <div class="stack">
+        <div class="card">
+          <h3>My courses</h3>
+          {% for e in enrollments %}
+            <div style="padding:12px 0;border-bottom:1px solid var(--line-soft)">
+              <div class="spread"><a href="/courses/{{ e.slug }}"><b>{{ e.title }}</b></a>
+                {% if e.completed_at %}<span class="pill ok">Completed</span>{% endif %}</div>
+              {% set pct = (100 * e.done / e.total) | round | int if e.total else 0 %}
+              <div class="progress" style="margin:8px 0"><i style="width:{{ pct }}%"></i></div>
+              <div class="spread small muted"><span>{{ e.done }}/{{ e.total }} lessons</span><a href="/learn/{{ e.slug }}">{{ 'Review' if e.completed_at else 'Continue →' }}</a></div>
+            </div>
+          {% else %}
+            <p class="muted">You haven't joined a course yet. <a href="/courses">Browse the academy</a></p>
+          {% endfor %}
+        </div>
+
+        <div class="card">
+          <h3>My certificates</h3>
+          {% for c in certs %}
+            <div class="spread" style="padding:10px 0;border-bottom:1px solid var(--line-soft)">
+              <span>🎓 {{ c.course_title }}<br><span class="small muted">{{ c.code }} · {{ c.issued_at | dt('%d %b %Y') }}</span></span>
+              <a class="btn btn-ghost btn-sm" href="/certificates/{{ c.code }}.pdf" target="_blank">PDF</a>
+            </div>
+          {% else %}
+            <p class="muted">Complete a course to earn your first certificate.</p>
+          {% endfor %}
+        </div>
+
+        <div class="card">
+          <h3>Orders</h3>
+          {% for o in orders %}
+            <div class="spread" style="padding:10px 0;border-bottom:1px solid var(--line-soft)">
+              <a href="/orders/{{ o.id }}">Order #{{ o.id }}</a>
+              <span class="small muted">{{ o.created_at | dt('%d %b %Y') }}</span>
+              <span>{{ o.total_pence | money }}</span>
+              <span class="pill {{ 'ok' if o.status in ['paid','shipped','completed'] else 'dim' }}">{{ o.status }}</span>
+            </div>
+          {% else %}
+            <p class="muted">No orders yet.</p>
+          {% endfor %}
+        </div>
+
+        <div class="card" id="bookings">
+          <h3>Booked consultations</h3>
+          {% for b in bookings %}
+            <div class="spread" style="padding:10px 0;border-bottom:1px solid var(--line-soft)">
+              <span>{{ b.service }}<br><span class="small muted">{{ b.preferred_at | replace('T', ' ') }}</span></span>
+              <span class="pill {{ 'ok' if b.status == 'confirmed' else 'dim' }}">{{ b.status }}</span>
+            </div>
+          {% else %}
+            <p class="muted">No bookings. <a href="/consult">Book a call slot</a></p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <form method="post" class="card" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <h3>Profile & birth details</h3>
+        <div class="row" id="photo" style="margin-bottom:18px;align-items:center">
+          {% if user.photo %}
+            <img src="{{ user.photo }}" alt="Your photo" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)">
+          {% else %}
+            <span class="avatar gold" style="width:92px;height:92px;font-size:2.2rem">{{ user.name[:1] | upper }}</span>
+          {% endif %}
+          <div style="flex:1;min-width:200px">
+            <label>Your photo <span class="gold">(printed on your certificates)</span></label>
+            <input type="file" name="photo_file" accept="image/jpeg,image/png,image/webp">
+            <p class="small muted" style="margin:6px 0 0">Clear, front-facing photo · JPG/PNG · max 8 MB</p>
+            {% if user.photo %}<label class="check small" style="margin-top:6px"><input type="checkbox" name="remove_photo"> Remove photo</label>{% endif %}
+          </div>
+        </div>
+        <p class="muted small">Jaspreet sees these details in your chat, so readings are accurate.</p>
+        <div class="field"><label>Full name</label><input name="name" value="{{ user.name }}" required></div>
+        <div class="grid-2">
+          <div class="field"><label>Email</label><input value="{{ user.email }}" disabled></div>
+          <div class="field"><label>Phone</label><input name="phone" value="{{ user.phone }}"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Date of birth</label><input type="date" name="dob" value="{{ user.dob }}"></div>
+          <div class="field"><label>Time of birth</label><input type="time" name="birth_time" value="{{ user.birth_time }}"></div>
+        </div>
+        <div class="field"><label>Place of birth</label><input name="birth_place" value="{{ user.birth_place }}" placeholder="City, country"></div>
+        <div class="field"><label>New password (leave blank to keep)</label><input type="password" name="new_password" minlength="8" autocomplete="new-password"></div>
+        <button class="btn btn-gold">Save profile</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Verify certificate — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="narrow">
+    <div class="center" style="margin-bottom:24px">
+      <span class="eyebrow">Certificate verification</span>
+      <h1>Verify a {{ SITE_NAME }} certificate</h1>
+      <form class="row" style="justify-content:center" method="get" action="/verify">
+        <input name="code" value="{{ code }}" placeholder="e.g. HRM-1A2B3C-4D5E" style="max-width:300px">
+        <button class="btn btn-gold">Verify</button>
+      </form>
+    </div>
+    {% if code %}
+      {% if cert and not cert.revoked %}
+        <div class="cert-card">
+          {% if not photo %}<div class="seal">✓</div>{% endif %}
+          {% if photo %}<img src="{{ photo }}" alt="{{ cert.student_name }}" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 14px;display:block;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(212,169,79,.15)">{% endif %}
+          <span class="pill ok">Valid certificate</span>
+          <h2 style="margin:14px 0 4px">{{ cert.student_name }}</h2>
+          <p class="muted">successfully completed</p>
+          <h3 class="gold">{{ cert.course_title }}</h3>
+          <p class="muted small">Issued {{ cert.issued_at | dt('%d %B %Y') }}{% if cert.score is not none %} · Score {{ cert.score }}%{% endif %} · ID {{ cert.code }}</p>
+          <div class="row" style="justify-content:center">
+            <a class="btn btn-gold" href="/certificates/{{ cert.code }}.pdf" target="_blank">Download PDF</a>
+            {% if user and user.id == cert.user_id and not user.photo %}<a class="btn btn-ghost" href="/account#photo">Add your photo to the certificate</a>{% endif %}
+          </div>
+        </div>
+      {% elif cert and cert.revoked %}
+        <div class="card center"><span class="pill err">Revoked</span><p class="muted" style="margin-top:12px">This certificate has been revoked by {{ SITE_NAME }}.</p></div>
+      {% else %}
+        <div class="card center"><span class="pill err">Not found</span><p class="muted" style="margin-top:12px">No certificate matches <b>{{ code }}</b>. Check the code and try again.</p></div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

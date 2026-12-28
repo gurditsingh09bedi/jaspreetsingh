@@ -1,0 +1,73 @@
+{% extends "admin/_layout.html" %}
+{% block admin %}
+<a href="/admin/courses" class="small">← Courses</a>
+<div class="spread" style="margin:10px 0 16px">
+  <h1 style="margin:0">{{ c.title if c else 'New course' }}</h1>
+  {% if c %}<a class="btn btn-ghost btn-sm" href="/courses/{{ c.slug }}" target="_blank">View on site ↗</a>{% endif %}
+</div>
+<form method="post" enctype="multipart/form-data" class="card" style="max-width:900px">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div class="field"><label>Title</label><input name="title" required value="{{ c.title if c }}"></div>
+  <div class="field"><label>Subtitle</label><input name="subtitle" value="{{ c.subtitle if c }}"></div>
+  <div class="field"><label>Description</label><textarea name="description" rows="6">{{ c.description if c }}</textarea></div>
+  <div class="grid-3">
+    <div class="field"><label>Level</label><select name="level">{% for lv in ['Beginner','Intermediate','Advanced','All levels'] %}<option {{ 'selected' if c and c.level == lv }}>{{ lv }}</option>{% endfor %}</select></div>
+    <div class="field"><label>Price ({{ CURRENCY_SYMBOL }}, 0 = free)</label><input name="price" type="number" step="0.01" min="0" value="{{ '%.2f' % (c.price_pence / 100) if c else '0' }}"></div>
+    <div class="field"><label>Duration label</label><input name="duration" value="{{ c.duration if c }}" placeholder="e.g. 6 weeks"></div>
+  </div>
+  <div class="grid-3">
+    <div class="field"><label>Pass mark %</label><input name="pass_mark" type="number" min="0" max="100" value="{{ c.pass_mark if c else 70 }}"></div>
+    <div class="field"><label>Cover image</label><input type="file" name="image_file" accept="image/*"></div>
+    <div class="field"><label>…or image URL</label><input name="image" value="{{ c.image if c }}"></div>
+  </div>
+  <div class="row" style="margin-bottom:20px">
+    <label class="check"><input type="checkbox" name="active" {{ 'checked' if not c or c.active }}> Live on site</label>
+    <label class="check"><input type="checkbox" name="featured" {{ 'checked' if c and c.featured }}> Featured on home page</label>
+  </div>
+  <div class="spread">
+    <button class="btn btn-gold">Save course</button>
+    {% if c %}<button class="btn btn-danger" name="delete" value="1" onclick="return confirm('Delete this course?')">Delete</button>{% endif %}
+  </div>
+</form>
+
+{% if c %}
+<div class="card" style="max-width:900px;margin-top:24px">
+  <div class="spread"><h3 style="margin:0">Lessons</h3><a class="btn btn-gold btn-sm" href="/admin/courses/{{ c.id }}/lessons/new">+ Add lesson</a></div>
+  <ul class="curriculum">
+    {% for l in lessons %}
+      <li><span class="n">{{ l.position }}</span><span style="flex:1">{{ l.title }} {% if l.video_url %}<span class="pill dim">video</span>{% endif %}</span><span class="muted small">{{ l.duration_min }} min</span>
+        <a class="btn btn-ghost btn-sm" href="/admin/courses/{{ c.id }}/lessons/{{ l.id }}">Edit</a></li>
+    {% else %}<li class="muted">No lessons yet — add your first lesson.</li>{% endfor %}
+  </ul>
+</div>
+
+<div class="card" style="max-width:900px;margin-top:24px" id="quiz">
+  <h3>Final assessment</h3>
+  <p class="muted small">Students must score at least {{ c.pass_mark }}% to receive a certificate. Leave empty to certify on lesson completion.</p>
+  {% for q in quiz %}
+    <div style="padding:12px 0;border-bottom:1px solid var(--line-soft)">
+      <div class="spread"><b>{{ loop.index }}. {{ q.question }}</b>
+        <form method="post" action="/admin/courses/{{ c.id }}/quiz"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-danger btn-sm" name="delete_id" value="{{ q.id }}">Remove</button></form></div>
+      <ol class="small muted" style="margin:6px 0 0">{% for o in q.options.splitlines() %}<li {% if loop.index0 == q.answer_index %}style="color:var(--ok)"{% endif %}>{{ o }}{% if loop.index0 == q.answer_index %} ✓{% endif %}</li>{% endfor %}</ol>
+    </div>
+  {% endfor %}
+  <form method="post" action="/admin/courses/{{ c.id }}/quiz" style="margin-top:16px">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="field"><label>Question</label><input name="question" required></div>
+    <div class="grid-2">
+      <div class="field"><label>Options (one per line)</label><textarea name="options" rows="4" required></textarea></div>
+      <div class="field"><label>Correct option number</label><input name="answer" type="number" min="1" value="1" required></div>
+    </div>
+    <button class="btn btn-ghost">+ Add question</button>
+  </form>
+</div>
+
+<div class="card" style="max-width:900px;margin-top:24px">
+  <h3>Students ({{ students | length }})</h3>
+  {% for s in students %}
+    <div class="spread" style="padding:8px 0;border-bottom:1px solid var(--line-soft)"><span>{{ s.name }} <span class="small muted">{{ s.email }}</span></span>
+      <span class="small">{% if s.completed_at %}<span class="pill ok">Completed{% if s.quiz_score is not none %} · {{ s.quiz_score }}%{% endif %}</span>{% else %}Enrolled {{ s.created_at | dt('%d %b %Y') }}{% endif %}</span></div>
+  {% else %}<p class="muted">No students yet.</p>{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

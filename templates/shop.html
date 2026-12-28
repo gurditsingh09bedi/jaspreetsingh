@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Shop — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">{{ SITE_NAME }} shop</span><h1 style="margin:0">Remedies, reports & sessions</h1></div>
+      <form method="get" class="row"><input name="q" value="{{ q }}" placeholder="Search products" style="width:220px">{% if cat %}<input type="hidden" name="category" value="{{ cat }}">{% endif %}<button class="btn btn-ghost btn-sm">Search</button></form>
+    </div>
+    <div class="filters">
+      <a class="chip {{ 'active' if not cat }}" href="/shop">All</a>
+      {% for c in cats %}<a class="chip {{ 'active' if cat == c }}" href="/shop?category={{ c | urlencode }}">{{ c }}</a>{% endfor %}
+    </div>
+    {% if products %}
+      <div class="cards">{% for p in products %}{% include "partials/product_card.html" %}{% endfor %}</div>
+    {% else %}
+      <div class="card empty"><div class="big">✦</div>No products found.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

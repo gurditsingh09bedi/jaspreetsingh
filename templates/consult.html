@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Consult Jaspreet — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="center" style="margin-bottom:36px">
+      <span class="eyebrow">Consultations</span>
+      <h1>Talk to Jaspreet</h1>
+      <p class="muted narrow">Private chat, voice or video — straight from your browser. Share your birth details in your profile so every answer is personal.</p>
+      <div class="row" style="justify-content:center"><span class="dot {{ 'on' if admin_online }}"></span><span class="small">{{ 'Jaspreet is online now' if admin_online else 'Jaspreet is offline — send a message or book a slot below' }}</span></div>
+    </div>
+    <div class="grid-3">
+      <div class="card card-glow feature">
+        <div class="ico">💬</div><h3>Text chat & WhatsApp</h3>
+        <p class="muted small">Chat on the website or message Jaspreet on WhatsApp{% if settings.contact_phone %} at <b>{{ settings.contact_phone }}</b>{% endif %}.</p>
+        {% if settings.chat_price %}<p class="price">{{ CURRENCY_SYMBOL }}{{ settings.chat_price }} <span class="muted small">per minute</span></p>{% endif %}
+        <div class="row">
+          <a class="btn btn-gold" href="{{ '/chat' if user else '/register?next=/chat' }}">Open chat</a>
+          {% if settings.whatsapp %}<a class="btn btn-ghost" href="https://wa.me/{{ settings.whatsapp }}?text={{ 'Namaste Jaspreet ji, I would like a consultation.' | urlencode }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}
+        </div>
+      </div>
+      <div class="card card-glow feature">
+        <div class="ico">📞</div><h3>Voice call</h3>
+        <p class="muted small">Start a secure voice call from the chat screen when Jaspreet is online{% if settings.contact_phone %}, or call <a href="tel:{{ settings.contact_phone | replace(' ', '') }}">{{ settings.contact_phone }}</a>{% if settings.contact_phone_2 %} / <a href="tel:{{ settings.contact_phone_2 | replace(' ', '') }}">{{ settings.contact_phone_2 }}</a>{% endif %}{% endif %}.</p>
+        {% if settings.call_price %}<p class="price">{{ CURRENCY_SYMBOL }}{{ settings.call_price }} <span class="muted small">per minute</span></p>{% endif %}
+        <a class="btn btn-ghost" href="{{ '/chat' if user else '/register?next=/chat' }}">Call from chat</a>
+      </div>
+      <div class="card card-glow feature">
+        <div class="ico">🎥</div><h3>Video consultation</h3>
+        <p class="muted small">Face-to-face readings for kundli, marriage matching and detailed life guidance.</p>
+        <p class="muted small">Prepaid session packages are available in the shop.</p>
+        <a class="btn btn-ghost" href="/shop?category=Consultation">See packages</a>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:48px;align-items:start">
+      <div class="card">
+        <h3>Book a call slot</h3>
+        <p class="muted small">Pick a preferred time and Jaspreet will confirm it in your chat.</p>
+        {% if user %}
+        <form method="post" action="/book">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <div class="field"><label>Service</label>
+            <select name="service" required>{% for s in services %}<option>{{ s }}</option>{% endfor %}<option>Other</option></select></div>
+          <div class="field"><label>Preferred date & time</label><input type="datetime-local" name="preferred_at" required></div>
+          <div class="field"><label>Your question (optional)</label><textarea name="notes" placeholder="What would you like guidance on?"></textarea></div>
+          <button class="btn btn-gold">Request booking</button>
+        </form>
+        {% else %}
+          <a class="btn btn-gold" href="/login?next=/consult">Log in to book</a>
+        {% endif %}
+      </div>
+      <div class="card">
+        <h3>Before your reading</h3>
+        <ul class="muted" style="padding-left:18px">
+          <li>Add your date, time and place of birth in <a href="/account">your profile</a>.</li>
+          <li>Write down the two or three questions that matter most.</li>
+          <li>For calls, use Chrome, Safari, Edge or Firefox and allow microphone/camera access.</li>
+          {% if settings.contact_email %}<li>Email: <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></li>{% endif %}
+          <li>Astrology offers guidance and reflection — it is not a substitute for medical, legal or financial advice.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

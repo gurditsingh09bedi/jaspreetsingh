@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Your cart — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:900px">
+    <h1>Your cart</h1>
+    {% if lines %}
+    <form method="post" action="/cart/update">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr></thead>
+          <tbody>
+          {% for l in lines %}
+            <tr>
+              <td><a href="/shop/{{ l.p.slug }}">{{ l.p.name }}</a><div class="muted small">{{ l.p.category }}</div></td>
+              <td>{{ l.p.price_pence | money }}</td>
+              <td><input class="qty" type="number" min="0" name="qty_{{ l.p.id }}" value="{{ l.qty }}"></td>
+              <td>{{ l.line | money }}</td>
+              <td><button class="btn btn-danger btn-sm" name="remove_{{ l.p.id }}" value="1">Remove</button></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="spread" style="margin-top:16px">
+        <button class="btn btn-ghost btn-sm">Update cart</button>
+        <div class="price" style="font-size:1.4rem">Total: {{ total | money }}</div>
+      </div>
+    </form>
+    <form method="post" action="/checkout" style="margin-top:20px;text-align:right">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {% if user %}<button class="btn btn-gold">Proceed to checkout →</button>
+      {% else %}<a class="btn btn-gold" href="/login?next=/cart">Log in to checkout</a>{% endif %}
+    </form>
+    {% else %}
+      <div class="card empty"><div class="big">🛒</div><p>Your cart is empty.</p><a class="btn btn-gold" href="/shop">Browse the shop</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

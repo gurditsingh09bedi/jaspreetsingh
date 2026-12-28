@@ -1,0 +1,38 @@
+# Render Blueprint — one-click deploy from GitHub (render.com → New → Blueprint)
+services:
+  - type: web
+    name: hermeticism
+    runtime: python
+    plan: starter            # needed for the persistent disk (keeps users, orders, chats)
+    buildCommand: pip install -r requirements.txt
+    startCommand: python seed.py && python run.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/jassura.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: CURRENCY
+        value: inr
+      - key: CURRENCY_SYMBOL
+        value: "₹"
+      - key: ADMIN_EMAIL
+        value: jaspreet@jassura.com
+      - key: ADMIN_PASSWORD   # you type this in Render when deploying
+        sync: false
+      - key: SITE_URL         # e.g. https://hermeticism.onrender.com or https://hermeticism.com
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+    disk:
+      name: hermeticism-data
+      mountPath: /var/data
+      sizeGB: 1
