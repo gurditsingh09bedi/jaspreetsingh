@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificate — Hermeticism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23d4a94f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%231a1430' font-family='serif'>H</text></svg>">
+  <style>
+    :root { --navy:#0d0b2e; --ink:#1c1b3a; --gold:#c9a046; --gold-l:#e9cf8c; --paper:#fbf6ea; --muted:#6a6688; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #07071a; font-family: "Poppins", system-ui, sans-serif; color: var(--ink); }
+    .toolbar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; padding: 16px; }
+    .toolbar a, .toolbar button { font: 600 14px "Poppins", sans-serif; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(212,169,79,.4); background: rgba(255,255,255,.05); color: #ecebf7; cursor: pointer; text-decoration: none; }
+    .toolbar .gold { background: linear-gradient(135deg, #f1d28a, #d4a94f); color: #1a1430; border: 0; }
+    .hint { text-align: center; color: #a3a2c4; font-size: 13px; margin: -6px 0 14px; padding: 0 16px; }
+    .stage { display: flex; justify-content: center; padding: 0 12px 40px; }
+    .scaler { transform-origin: top left; }
+    /* the certificate: A4 landscape */
+    .cert { position: relative; width: 297mm; height: 210mm; background: var(--navy); overflow: hidden; }
+    .paper { position: absolute; inset: 6.3mm; background: var(--paper); }
+    .rule1 { position: absolute; inset: 9.9mm; border: .85mm solid var(--gold); }
+    .rule2 { position: absolute; inset: 12mm; border: .2mm solid var(--gold); }
+    .corner { position: absolute; width: 22mm; height: 22mm; }
+    .corner.tl { left: 14.8mm; top: 14.8mm; } .corner.tr { right: 14.8mm; top: 14.8mm; transform: scaleX(-1); }
+    .corner.bl { left: 14.8mm; bottom: 14.8mm; transform: scaleY(-1); } .corner.br { right: 14.8mm; bottom: 14.8mm; transform: scale(-1,-1); }
+    .wheel { position: absolute; width: 124mm; height: 124mm; top: 47mm; left: 86.5mm; opacity: .5; }
+    .with-photo .wheel { left: 131.5mm; }
+    .abs { position: absolute; left: 0; right: 0; text-align: center; }
+    .medal { position: absolute; top: 19mm; left: 50%; transform: translateX(-50%); width: 13.4mm; height: 13.4mm; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 1.25mm var(--gold); color: var(--gold-l); font: 500 6.7mm/13.4mm "Lora", serif; text-align: center; }
+    .academy { top: 36mm; font-size: 3.2mm; letter-spacing: 1.15mm; color: var(--gold); font-weight: 500; }
+    .title { top: 41mm; font: 400 17.6mm/1 "Lora", serif; color: var(--navy); }
+    .sub { top: 62.5mm; font-size: 3.9mm; letter-spacing: 2.1mm; color: var(--gold); }
+    .star-rule { top: 69.5mm; display: flex; align-items: center; justify-content: center; gap: 3mm; color: var(--gold); font-size: 4mm; }
+    .star-rule i { display: block; width: 34mm; height: .28mm; background: var(--gold); }
+    .body { position: absolute; top: 77mm; left: 0; right: 0; text-align: center; }
+    .with-photo .body { left: 105mm; right: 18mm; }
+    .presented { font-size: 4.2mm; font-weight: 300; color: var(--muted); }
+    .name { display: inline-block; font: italic 400 13.4mm/1.25 "Lora", serif; color: var(--navy); margin-top: 2.5mm; white-space: nowrap; }
+    .name-line { width: 127mm; height: .35mm; background: var(--gold); margin: 1mm auto 0; }
+    .for { font-size: 4.2mm; font-weight: 300; color: var(--muted); margin-top: 6mm; }
+    .course { font: 400 7.8mm/1.25 "Lora", serif; color: var(--ink); margin: 2.5mm auto 0; max-width: 200mm; }
+    .meta { font-size: 3.35mm; color: var(--muted); margin-top: 3mm; }
+    .photo-col { position: absolute; left: 49mm; top: 82mm; width: 50mm; text-align: center; display: none; }
+    .with-photo .photo-col { display: block; }
+    .photo-ring { width: 50mm; height: 50mm; border-radius: 50%; padding: 1.4mm; background: var(--navy); box-shadow: 0 0 0 .9mm var(--gold), 0 0 0 4.4mm var(--paper), 0 0 0 4.6mm var(--gold); }
+    .photo-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+    .photo-col .lbl { margin-top: 8mm; font-size: 2.8mm; letter-spacing: 1mm; color: var(--muted); font-weight: 500; }
+    .sign { position: absolute; left: 38mm; bottom: 34mm; width: 64mm; text-align: center; }
+    .sign .s { font: italic 400 8.5mm/1 "Lora", serif; color: var(--navy); }
+    .sign .l, .date .l { height: .25mm; background: var(--ink); margin: 2mm 0 2.5mm; }
+    .sign b, .date b { display: block; font-size: 3.2mm; font-weight: 500; letter-spacing: .3mm; }
+    .sign span { font-size: 3mm; font-weight: 300; color: var(--muted); }
+    .date { position: absolute; right: 70mm; bottom: 34mm; width: 50mm; text-align: center; }
+    .date .d { font: 400 5.3mm/1 "Lora", serif; color: var(--navy); }
+    .seal { position: absolute; left: 50%; bottom: 23.5mm; transform: translateX(-50%); width: 29mm; height: 29mm; }
+    .qr { position: absolute; right: 26mm; bottom: 26mm; width: 23mm; text-align: center; font-size: 2.5mm; color: var(--muted); }
+    .qr #qrcode img, .qr #qrcode canvas { width: 23mm !important; height: 23mm !important; display: block; }
+    .contact { position: absolute; left: 0; right: 0; bottom: 18.5mm; text-align: center; font-size: 3.15mm; font-weight: 500; color: var(--ink); }
+    .contact .g { color: var(--gold); }
+    .idline { position: absolute; left: 0; right: 0; bottom: 14.2mm; text-align: center; font-size: 2.65mm; color: var(--muted); }
+    .notfound { color: #ecebf7; text-align: center; padding: 80px 20px; font-family: "Poppins", sans-serif; }
+    .notfound a { color: #f1d28a; }
+    @page { size: A4 landscape; margin: 0; }
+    @media print {
+      html, body { background: #fff; }
+      .toolbar, .hint { display: none !important; }
+      .stage { padding: 0; display: block; }
+      .scaler { transform: none !important; width: auto !important; height: auto !important; }
+      .cert { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body data-page="certificate">
+  <div class="toolbar">
+    <button class="gold" onclick="window.print()">⬇ Download PDF / Print</button>
+    <a href="verify.html" id="backLink">← Verify page</a>
+    <a href="index.html">Home</a>
+  </div>
+  <p class="hint">“Download PDF” → choose <b>Save as PDF</b> · Layout: <b>Landscape</b> · turn on <b>Background graphics</b>.</p>
+  <div class="stage"><div class="scaler" id="scaler"><div id="mount"></div></div></div>
+
+  <script src="data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+  (function () {
+    const { S, esc, fmtDate } = window.HM;
+    const code = (new URLSearchParams(location.search).get("code") || "").trim().toUpperCase();
+    const c = (S.certificates || []).find((x) => String(x.code).toUpperCase() === code);
+    const mount = document.getElementById("mount");
+    if (!c) {
+      document.querySelector(".toolbar").style.display = "none"; document.querySelector(".hint").style.display = "none";
+      mount.innerHTML = `<div class="notfound"><h2>Certificate not found</h2><p>No certificate matches <b>${esc(code || "—")}</b>.</p><p><a href="verify.html">Go to the verify page</a></p></div>`;
+      return;
+    }
+    document.title = `${c.name} — ${S.name} Certificate ${c.code}`;
+    document.getElementById("backLink").href = "verify.html?code=" + encodeURIComponent(c.code);
+    const verifyUrl = new URL("verify.html?code=" + encodeURIComponent(c.code), location.href).href;
+    const glyphs = "♈♉♊♋♌♍♎♏♐♑♒♓".split("");
+    const R = 62;
+    const wheel = `<svg class="wheel" viewBox="-64 -64 128 128" fill="none" stroke="#c9a046" stroke-opacity=".35" stroke-width=".35">
+      <circle r="${R}"/><circle r="${R * .82}"/><circle r="${R * .5}"/><circle r="${R * .47}"/>
+      ${[...Array(12)].map((_, i) => { const a = i * Math.PI / 6; return `<line x1="${R * .5 * Math.cos(a)}" y1="${R * .5 * Math.sin(a)}" x2="${R * Math.cos(a)}" y2="${R * Math.sin(a)}"/>`; }).join("")}
+      ${glyphs.map((g, i) => { const a = (i * 30 + 15 - 90) * Math.PI / 180; return `<text x="${R * .91 * Math.cos(a)}" y="${R * .91 * Math.sin(a) + 2.4}" text-anchor="middle" font-size="7" fill="#c9a046" fill-opacity=".45" stroke="none" font-family="DejaVu Sans, Segoe UI Symbol, sans-serif">${g}\uFE0E</text>`; }).join("")}
+    </svg>`;
+    const corner = (cls) => `<svg class="corner ${cls}" viewBox="0 0 60 60" fill="none" stroke="#c9a046">
+      <path d="M0 46V0h46" stroke-width="1.2"/><path d="M0 12A12 12 0 0 0 12 0M0 12" stroke-width=".7"/>
+      <path d="M0 26A26 26 0 0 0 26 0" stroke-width=".7"/><path d="M12 6l4 6-4 6-4-6z" fill="#c9a046" stroke="none"/>
+      <circle cx="54" cy="0" r="1.6" fill="#c9a046" stroke="none"/><circle cx="0" cy="54" r="1.6" fill="#c9a046" stroke="none"/></svg>`;
+    const teeth = 28, sealPts = [...Array(teeth * 2)].map((_, i) => { const r = i % 2 ? 45 : 50, a = i * Math.PI / teeth; return `${r * Math.cos(a)},${r * Math.sin(a)}`; }).join(" ");
+    const seal = `<svg class="seal" viewBox="-50 -50 100 100"><polygon points="${sealPts}" fill="#c9a046"/><circle r="39" fill="#0d0b2e"/>
+      <circle r="35" fill="none" stroke="#e9cf8c" stroke-width=".8"/>
+      <text y="-1" text-anchor="middle" font-size="16" fill="#e9cf8c">★</text>
+      <text y="13" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="500" font-size="9.5" fill="#e9cf8c" letter-spacing=".4">CERTIFIED</text>
+      <text y="23" text-anchor="middle" font-family="Poppins, sans-serif" font-size="5.4" fill="#e9cf8c" letter-spacing=".6">${esc(S.name.toUpperCase())}</text></svg>`;
+    const phones = [S.phone1, S.phone2].filter(Boolean).map(esc).join("&nbsp;&nbsp;|&nbsp;&nbsp;");
+    const details = [c.score != null && c.score !== "" ? `Final assessment ${esc(c.score)}%` : "", `Issued ${fmtDate(c.date)}`].filter(Boolean).join("&nbsp;&nbsp;·&nbsp;&nbsp;");
+
+    mount.innerHTML = `<div class="cert ${c.photo ? "with-photo" : ""}" id="cert">
+      <div class="paper"></div><div class="rule1"></div><div class="rule2"></div>
+      ${corner("tl")}${corner("tr")}${corner("bl")}${corner("br")}${wheel}
+      <div class="medal">${esc(S.name.charAt(0).toUpperCase())}</div>
+      <div class="abs academy">${esc(S.name.toUpperCase())}&nbsp;&nbsp;ASTROLOGY&nbsp;&nbsp;ACADEMY</div>
+      <div class="abs title">Certificate</div>
+      <div class="abs sub">OF&nbsp;&nbsp;COMPLETION</div>
+      <div class="abs star-rule"><i></i>★<i></i></div>
+      <div class="photo-col">${c.photo ? `<div class="photo-ring"><img src="${esc(c.photo)}" alt="${esc(c.name)}"></div>` : ""}<div class="lbl">STUDENT</div></div>
+      <div class="body">
+        <div class="presented">This certificate is proudly presented to</div>
+        <div class="name" id="certName">${esc(c.name)}</div><div class="name-line"></div>
+        <div class="for">for successfully completing the course</div>
+        <div class="course">${esc(c.course)}</div>
+        <div class="meta">${details}</div>
+      </div>
+      <div class="sign"><div class="s">${esc(S.astrologer)}</div><div class="l"></div><b>${esc(S.astrologer.toUpperCase())}</b><span>Founder &amp; Lead Astrologer</span></div>
+      ${seal}
+      <div class="date"><div class="d">${fmtDate(c.date)}</div><div class="l"></div><b>DATE OF ISSUE</b></div>
+      <div class="qr"><div id="qrcode"></div><div style="margin-top:1.2mm">Scan to verify</div></div>
+      <div class="contact">${phones ? `<span class="g">☎</span>&nbsp; ${phones}` : ""}${S.email ? `&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">✉</span>&nbsp; ${esc(S.email)}` : ""}</div>
+      <div class="idline">Certificate ID&nbsp; ${esc(c.code)}&nbsp;&nbsp;·&nbsp;&nbsp;Verify at ${esc(verifyUrl)}</div>
+    </div>`;
+
+    // shrink long names to fit
+    const nameEl = document.getElementById("certName");
+    const maxW = nameEl.parentElement.clientWidth * 0.94;
+    let size = 13.4;
+    while (nameEl.offsetWidth > maxW && size > 7) { size -= 0.4; nameEl.style.fontSize = size + "mm"; }
+
+    try { new QRCode(document.getElementById("qrcode"), { text: verifyUrl, width: 256, height: 256, colorDark: "#0d0b2e", colorLight: "#fbf6ea" }); }
+    catch (_) { document.querySelector(".qr").style.display = "none"; }
+
+    // fit to screen (print uses real size)
+    function fit() {
+      const cert = document.getElementById("cert"), scaler = document.getElementById("scaler");
+      const w = cert.offsetWidth, h = cert.offsetHeight, avail = Math.min(window.innerWidth - 24, 1400);
+      const k = Math.min(1, avail / w);
+      scaler.style.transform = `scale(${k})`; scaler.style.width = w * k + "px"; scaler.style.height = h * k + "px";
+    }
+    fit(); window.addEventListener("resize", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+  })();
+  </script>
+</body>
+</html>
