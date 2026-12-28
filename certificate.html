@@ -43,11 +43,11 @@
     .for { font-size: 4.2mm; font-weight: 300; color: var(--muted); margin-top: 6mm; }
     .course { font: 400 7.8mm/1.25 "Lora", serif; color: var(--ink); margin: 2.5mm auto 0; max-width: 200mm; }
     .meta { font-size: 3.35mm; color: var(--muted); margin-top: 3mm; }
-    .photo-col { position: absolute; left: 50mm; top: 77mm; width: 46mm; text-align: center; display: none; }
+    .photo-col { position: absolute; left: 45mm; top: 77mm; width: 56mm; text-align: center; display: none; }
     .with-photo .photo-col { display: block; }
-    .photo-ring { width: 46mm; height: 57mm; border-radius: 3mm; padding: 1.2mm; background: var(--navy); box-shadow: 0 0 0 .8mm var(--gold), 0 0 0 3.2mm var(--paper), 0 0 0 3.4mm var(--gold); }
-    .photo-ring img { width: 100%; height: 100%; border-radius: 2mm; object-fit: cover; object-position: 50% 22%; display: block; background: #fff; }
-    .photo-col .lbl { margin-top: 6.5mm; font-size: 2.8mm; letter-spacing: 1mm; color: var(--muted); font-weight: 500; }
+    .photo-ring { display: inline-block; border-radius: 3mm; padding: 1.2mm; background: var(--navy); box-shadow: 0 0 0 .8mm var(--gold), 0 0 0 3.2mm var(--paper), 0 0 0 3.4mm var(--gold); }
+    .photo-ring img { display: block; width: auto; height: auto; max-width: 54mm; max-height: 50mm; min-width: 20mm; min-height: 20mm; border-radius: 2mm; background: #fff; }
+    .photo-col .lbl { margin-top: 5mm; font-size: 2.8mm; letter-spacing: 1mm; color: var(--muted); font-weight: 500; }
     .sign { position: absolute; left: 38mm; bottom: 34mm; width: 64mm; text-align: center; }
     .sign .s { font: italic 400 8.5mm/1 "Lora", serif; color: var(--navy); }
     .sign .l, .date .l { height: .25mm; background: var(--ink); margin: 2mm 0 2.5mm; }
@@ -144,7 +144,7 @@
       <div class="abs title">Certificate</div>
       <div class="abs sub">OF&nbsp;&nbsp;COMPLETION</div>
       <div class="abs star-rule"><i></i>★<i></i></div>
-      <div class="photo-col">${c.photo ? `<div class="photo-ring"><img src="${esc(c.photo)}" alt="${esc(c.name)}"></div>` : ""}<div class="lbl">STUDENT</div></div>
+      <div class="photo-col">${c.photo ? `<div class="photo-ring"><img src="${esc(c.photo)}" alt="" onerror="hmImgFix(this)"></div>` : ""}<div class="lbl">STUDENT</div></div>
       <div class="body">
         <div class="presented">This certificate is proudly presented to</div>
         <div class="name" id="certName">${esc(c.name)}</div><div class="name-line"></div>

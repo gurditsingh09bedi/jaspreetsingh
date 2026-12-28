@@ -27,6 +27,17 @@
     return sign;
   }
 
+  // Photo just uploaded from admin may not be on GitHub Pages yet: load it straight from the repo.
+  window.hmImgFix = function (img) {
+    const tries = +(img.dataset.tries || 0); img.dataset.tries = tries + 1;
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    const rel = (img.dataset.rel = img.dataset.rel || img.getAttribute("src"));
+    if (!m || /^(https?:|data:|blob:)/.test(rel) || tries > 1) { img.onerror = null; img.style.display = "none"; return; }
+    const seg = location.pathname.split("/").filter(Boolean)[0] || "";
+    const repo = seg && !seg.endsWith(".html") ? seg : location.hostname;
+    img.src = `https://raw.githubusercontent.com/${m[1]}/${repo}/${tries === 0 ? "main" : "master"}/${rel.replace(/^\.?\//, "")}?t=${Date.now()}`;
+  };
+
   // ---------- cart (saved in this browser) ----------
   const Cart = {
     get() { try { return JSON.parse(localStorage.getItem("hm_cart") || "[]"); } catch (_) { return []; } },
@@ -84,12 +95,12 @@
 
   // ---------- cards ----------
   const productCard = (p) => `<a class="card tile" href="product.html?id=${encodeURIComponent(p.id)}">
-    <div class="tile-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : `<div class="ph">${p.digital ? "📜" : "💎"}</div>`}
+    <div class="tile-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="hmImgFix(this)">` : `<div class="ph">${p.digital ? "📜" : "💎"}</div>`}
       <span class="pill tag-corner">${esc(p.category)}</span></div>
     <div class="tile-body"><h3>${esc(p.name)}</h3><p class="muted small" style="margin:0;flex:1">${esc(p.short)}</p>
       <div class="spread" style="margin-top:8px"><span class="price">${money(p.price)}</span>${p.digital ? '<span class="pill dim">Digital</span>' : ""}</div></div></a>`;
   const courseCard = (c) => `<a class="card tile" href="course.html?id=${encodeURIComponent(c.id)}">
-    <div class="tile-img">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy">` : '<div class="ph">🪐</div>'}<span class="pill tag-corner">${esc(c.level)}</span></div>
+    <div class="tile-img">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy" onerror="hmImgFix(this)">` : '<div class="ph">🪐</div>'}<span class="pill tag-corner">${esc(c.level)}</span></div>
     <div class="tile-body"><h3>${esc(c.title)}</h3><p class="muted small" style="margin:0;flex:1">${esc(c.subtitle)}</p>
       <div class="spread" style="margin-top:8px"><span class="price">${money(c.price)}</span><span class="muted small">${(c.lessons || []).length} lessons · ${esc(c.duration)}</span></div>
       <span class="small gold">🎓 Certificate included</span></div></a>`;
@@ -97,7 +108,7 @@
       <div class="sym">${z.sym}</div><b>${z.name}</b><span class="muted small">${z.dates}</span>
       ${S.horoscope?.[z.key]?.mood ? `<div class="pill" style="margin-top:8px">${esc(S.horoscope[z.key].mood)}</div>` : ""}</a>`).join("")}</div>`;
   const empty = (msg) => `<div class="card empty"><div class="big">✦</div>${msg}</div>`;
-  const portrait = () => (S.photo ? `<img src="${esc(S.photo)}" alt="${esc(S.astrologer)}">` : `<span class="initial">${initial}</span>`);
+  const portrait = () => (S.photo ? `<img src="${esc(S.photo)}" alt="${esc(S.astrologer)}" onerror="hmImgFix(this)">` : `<span class="initial">${initial}</span>`);
 
   // ---------- pages ----------
   const pages = {
@@ -132,7 +143,7 @@
         </div></div></section>
 
       <section class="section" id="about"><div class="container about">
-        <div class="about-photo">${S.photo ? `<img src="${esc(S.photo)}" alt="${esc(S.astrologer)}">` : initial}</div>
+        <div class="about-photo">${S.photo ? `<img src="${esc(S.photo)}" alt="${esc(S.astrologer)}" onerror="hmImgFix(this)">` : initial}</div>
         <div><span class="eyebrow">About</span><h2>${esc(S.aboutTitle)}</h2><p class="muted" style="font-size:1.05rem">${nl2br(S.aboutText)}</p>
           <div class="row" style="margin:18px 0 26px">${(S.services || []).map((s) => `<span class="pill">${esc(s)}</span>`).join("")}</div>
           <div class="row"><a class="btn btn-gold" href="consult.html">Book a consultation</a><a class="btn btn-ghost" href="horoscope.html">Today's horoscope</a></div></div></div></section>
@@ -197,7 +208,7 @@
       document.title = p.name + " — " + S.name;
       return `<section class="section"><div class="container"><a href="shop.html" class="small">← Back to shop</a>
         <div class="product-layout" style="margin-top:18px">
-          <div class="product-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">` : p.digital ? "📜" : "💎"}</div>
+          <div class="product-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="hmImgFix(this)">` : p.digital ? "📜" : "💎"}</div>
           <div><span class="pill">${esc(p.category)}</span><h1 style="margin-top:12px">${esc(p.name)}</h1>
             <p class="price" style="font-size:1.6rem">${money(p.price)}</p><p class="muted">${esc(p.short)}</p>
             <div class="row" style="margin:24px 0"><input class="qty" type="number" id="qty" value="1" min="1" max="99">
@@ -283,7 +294,7 @@
       const cert = code ? (S.certificates || []).find((c) => String(c.code).toUpperCase() === code) : null;
       let result = "";
       if (code && cert) {
-        result = `<div class="cert-card">${cert.photo ? `<img src="${esc(cert.photo)}" alt="${esc(cert.name)}" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 14px;display:block;border:3px solid var(--gold)">` : '<div class="seal">✓</div>'}
+        result = `<div class="cert-card">${cert.photo ? `<img src="${esc(cert.photo)}" alt="" onerror="hmImgFix(this)" style="max-width:180px;max-height:220px;width:auto;height:auto;border-radius:12px;margin:0 auto 14px;display:block;border:3px solid var(--gold);background:#fff">` : '<div class="seal">✓</div>'}
           <span class="pill ok">Valid certificate</span><h2 style="margin:14px 0 4px">${esc(cert.name)}</h2><p class="muted">successfully completed</p>
           <h3 class="gold">${esc(cert.course)}</h3><p class="muted small">Issued ${fmtDate(cert.date)}${cert.score != null ? " · Score " + esc(cert.score) + "%" : ""} · ID ${esc(cert.code)}</p>
           <a class="btn btn-gold" href="certificate.html?code=${encodeURIComponent(cert.code)}">View / download certificate</a></div>`;
